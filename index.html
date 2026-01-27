@@ -27,7 +27,7 @@
       background: var(--card);
       border-radius: 18px;
       padding: 28px;
-      width: min(520px, 100%);
+      width: min(620px, 100%);
       box-shadow: 0 18px 45px rgba(0,0,0,0.35);
       text-align: center;
       border: 1px solid rgba(255,255,255,0.06);
@@ -60,6 +60,56 @@
       box-shadow: 0 10px 22px rgba(251, 191, 36, 0.35);
     }
     a.btn:hover { transform: translateY(-2px); }
+    a.btn.secondary { background: #1f2937; color: var(--text); box-shadow: none; border: 1px solid rgba(255,255,255,0.08); }
+    a.btn.ghost { background: transparent; color: var(--accent); box-shadow: none; border: 1px solid rgba(255,255,255,0.12); }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .lang-toggle button {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #111; }
+
+    .help {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      text-align: left;
+    }
+    .help h2 { margin: 0 0 6px; }
+    .help p { margin: 0 0 12px; color: var(--muted); }
+    .help .buttons { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .links {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .links a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.04);
+    }
+
     .badges {
       display: flex;
       gap: 12px;
@@ -84,21 +134,162 @@
 </head>
 <body>
   <main class="card">
-    <h1>انزلّي • Enzily</h1>
-    <p>حمّل تطبيق انزلّي وادخل التحديات، جمع اللآلئ، وتابع ترتيبك في اللوحات.</p>
+    <div class="lang-toggle" aria-label="Language">
+      <button id="btn-ar" class="active">العربية</button>
+      <button id="btn-en">English</button>
+    </div>
+
+    <h1 id="hero-title">انزلّي • Enzily</h1>
+    <p id="hero-sub">حمّل تطبيق انزلّي وادخل التحديات، جمع اللآلئ، وتابع ترتيبك في اللوحات.</p>
 
     <div class="buttons">
-      <a class="btn" href="https://apps.apple.com/app/idXXXXXXXXX">تحميل من App Store</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.enzily.app">تحميل من Google Play</a>
+      <a class="btn" id="ios-btn" href="https://apps.apple.com/app/idXXXXXXXXX">تحميل من App Store</a>
+      <a class="btn" id="android-btn" href="https://play.google.com/store/apps/details?id=com.enzily.app">تحميل من Google Play</a>
     </div>
 
     <div class="badges">
-      <span class="badge">آمن ومحمّي</span>
-      <span class="badge">iOS & Android</span>
-      <span class="badge">تحديثات مستمرة</span>
+      <span class="badge" id="badge-1">آمن ومحمّي</span>
+      <span class="badge" id="badge-2">iOS & Android</span>
+      <span class="badge" id="badge-3">تحديثات مستمرة</span>
     </div>
 
-    <div class="foot">© 2026 Enzily. جميع الحقوق محفوظة.</div>
+    <section class="help">
+      <h2 id="help-title">تحتاج مساعدة؟</h2>
+      <p id="help-text">راسلنا على الإيميل أو زر صفحة الدعم والأسئلة الشائعة.</p>
+      <div class="buttons">
+        <a class="btn secondary" id="support-btn" href="/support.html">صفحة الدعم</a>
+        <a class="btn ghost" id="email-btn" href="mailto:support@enzily.app?subject=Enzily%20Support">support@enzily.app</a>
+      </div>
+      <div class="links" aria-label="روابط أساسية">
+        <a id="lnk-support" href="/support.html">الدعم</a>
+        <a id="lnk-privacy" href="/privacy.html">الخصوصية</a>
+        <a id="lnk-terms" href="/terms.html">القوانين/الأسئلة الشائعة</a>
+        <a id="lnk-delete" href="/delete-account.html">حذف الحساب</a>
+      </div>
+    </section>
+
+    <div class="foot">
+      <span id="foot-text">© 2026 Enzily. جميع الحقوق محفوظة.</span>
+      |
+      <a id="foot-support" href="/support.html" style="color: var(--accent);">الدعم</a>
+      |
+      <a id="foot-delete" href="/delete-account.html" style="color: var(--accent);">حذف الحساب</a>
+      |
+      <a id="foot-terms" href="/terms.html" style="color: var(--accent);">القوانين</a>
+      |
+      <a id="foot-privacy" href="/privacy.html" style="color: var(--accent);">الخصوصية</a>
+    </div>
   </main>
+  <script>
+    const strings = {
+      ar: {
+        dir: 'rtl',
+        heroTitle: 'انزلّي • Enzily',
+        heroSub: 'حمّل تطبيق انزلّي وادخل التحديات، جمع اللآلئ، وتابع ترتيبك في اللوحات.',
+        ios: 'تحميل من App Store',
+        android: 'تحميل من Google Play',
+        badges: ['آمن ومحمّي', 'iOS & Android', 'تحديثات مستمرة'],
+        helpTitle: 'تحتاج مساعدة؟',
+        helpText: 'راسلنا على الإيميل أو زر صفحة الدعم والأسئلة الشائعة.',
+        support: 'صفحة الدعم',
+        email: 'support@enzily.app',
+      foot: '© 2026 Enzily. جميع الحقوق محفوظة.',
+      footSupport: 'الدعم',
+      footDelete: 'حذف الحساب',
+      footTerms: 'القوانين',
+      footPrivacy: 'الخصوصية',
+      links: {
+        support: 'الدعم',
+        privacy: 'الخصوصية',
+        terms: 'القوانين/الأسئلة الشائعة',
+        delete: 'حذف الحساب',
+      },
+    },
+    en: {
+      dir: 'ltr',
+      heroTitle: 'Enzily • Play. Win. Shine.',
+      heroSub: 'Join challenges, collect pearls, and climb the leaderboards with Enzily.',
+        ios: 'Download on the App Store',
+        android: 'Get it on Google Play',
+        badges: ['Secure & protected', 'iOS & Android', 'Frequent updates'],
+        helpTitle: 'Need help?',
+      helpText: 'Email us or visit the Support page for FAQs and contact options.',
+      support: 'Support page',
+      email: 'Email support',
+      foot: '© 2026 Enzily. All rights reserved.',
+      footSupport: 'Support',
+      footDelete: 'Delete account',
+      footTerms: 'Terms',
+      footPrivacy: 'Privacy',
+      links: {
+        support: 'Support',
+        privacy: 'Privacy',
+        terms: 'Terms & FAQ',
+        delete: 'Delete account',
+      },
+    },
+  };
+
+  const ids = {
+    heroTitle: 'hero-title',
+      heroSub: 'hero-sub',
+      ios: 'ios-btn',
+      android: 'android-btn',
+      badges: ['badge-1','badge-2','badge-3'],
+      helpTitle: 'help-title',
+    helpText: 'help-text',
+    support: 'support-btn',
+    email: 'email-btn',
+    foot: 'foot-text',
+    footSupport: 'foot-support',
+    footDelete: 'foot-delete',
+    footTerms: 'foot-terms',
+    footPrivacy: 'foot-privacy',
+    links: {
+      support: 'lnk-support',
+      privacy: 'lnk-privacy',
+      terms: 'lnk-terms',
+      delete: 'lnk-delete',
+    },
+  };
+
+    function applyLang(lang) {
+      const s = strings[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = s.dir;
+      document.getElementById(ids.heroTitle).textContent = s.heroTitle;
+      document.getElementById(ids.heroSub).textContent = s.heroSub;
+      document.getElementById(ids.ios).textContent = s.ios;
+      document.getElementById(ids.android).textContent = s.android;
+      s.badges.forEach((txt, i) => {
+        const id = ids.badges[i];
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      });
+      document.getElementById(ids.helpTitle).textContent = s.helpTitle;
+      document.getElementById(ids.helpText).textContent = s.helpText;
+      document.getElementById(ids.support).textContent = s.support;
+    document.getElementById(ids.email).textContent = s.email;
+    document.getElementById(ids.foot).textContent = s.foot;
+    document.getElementById(ids.footSupport).textContent = s.footSupport;
+    document.getElementById(ids.footDelete).textContent = s.footDelete;
+    document.getElementById(ids.footTerms).textContent = s.footTerms;
+    document.getElementById(ids.footPrivacy).textContent = s.footPrivacy;
+    document.getElementById(ids.links.support).textContent = s.links.support;
+    document.getElementById(ids.links.privacy).textContent = s.links.privacy;
+    document.getElementById(ids.links.terms).textContent = s.links.terms;
+    document.getElementById(ids.links.delete).textContent = s.links.delete;
+
+      document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      localStorage.setItem('enzily_lang', lang);
+    }
+
+    document.getElementById('btn-ar').onclick = () => applyLang('ar');
+    document.getElementById('btn-en').onclick = () => applyLang('en');
+
+    applyLang(localStorage.getItem('enzily_lang') === 'en' ? 'en' : 'ar');
+  </script>
 </body>
 </html>

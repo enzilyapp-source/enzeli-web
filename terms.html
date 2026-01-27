@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>القوانين والخصوصية | Enzily</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111c32;
+      --accent: #fbbf24;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(88,166,255,0.1), transparent 30%), var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px;
+      width: min(780px, 100%);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.06);
+      line-height: 1.7;
+    }
+    h1, h2 { margin-top: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .lang-toggle button {
+      background: transparent;
+      color: var(--text);
+      border: none;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 800;
+      font-family: inherit;
+    }
+    .lang-toggle button.active { background: var(--accent); color: #111; }
+    .pill {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.08);
+      margin: 4px 0;
+      color: var(--text);
+      font-weight: 700;
+    }
+    ul { margin-top: 8px; }
+    .en { direction: ltr; text-align: left; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="lang-toggle" aria-label="Language">
+      <button id="btn-ar" class="active">العربية</button>
+      <button id="btn-en">English</button>
+    </div>
+
+    <div id="ar-section">
+      <h1>القوانين والخصوصية – Enzily</h1>
+
+      <h2>القوانين</h2>
+      <ul>
+        <li>التطبيق يقتصر على تسجيل الفوز والخسارة داخل Enzily ولا يتحمّل مسؤولية نتائج مباريات أو تحديات واقعية خارج التطبيق.</li>
+        <li>يسمح بحساب واحد لكل مستخدم. يحق لنا إيقاف أو حذف الحسابات الوهمية أو المكررة أو المخالفة.</li>
+        <li>قد نطلب الاسم أو الرقم للتحقق ومنع الغش أو إنشاء حسابات مزيفة.</li>
+        <li>يُمنع الاحتيال أو استغلال اللآلئ/الثيمات/الجوائز. الحسابات المخالِفة تتعرض للإيقاف.</li>
+      </ul>
+
+      <h2>الخصوصية (ملخص)</h2>
+      <p>نحن نجمع البيانات الضرورية للتسجيل وتشغيل الميزات (مثل الاسم، البريد، وربما الموقع عند الحاجة). لا نبيع بياناتك لطرف ثالث. التفاصيل الكاملة في <a href="/privacy.html">سياسة الخصوصية</a>.</p>
+
+      <h2>الأسئلة الشائعة</h2>
+      <ul>
+        <li><strong>كيف أحذف حسابي؟</strong> من داخل التطبيق: الملف الشخصي → الإعدادات → حذف الحساب. أو عبر البريد <a href="mailto:support@enzily.app?subject=Account%20Deletion%20Request">support@enzily.app</a>.</li>
+        <li><strong>ماذا يحدث إذا اشتبهنا في غش؟</strong> قد نوقف أو نحذف الحساب ونلغي الجوائز المرتبطة.</li>
+        <li><strong>كم يستغرق الرد على الدعم؟</strong> عادة خلال يوم عمل واحد.</li>
+      </ul>
+
+      <h2>التواصل</h2>
+      <p class="pill">البريد: <a href="mailto:support@enzily.app">support@enzily.app</a></p>
+    </div>
+
+    <div id="en-section" style="display:none;" class="en">
+      <h1>Terms & Privacy – Enzily</h1>
+
+      <h2>Rules</h2>
+      <ul>
+        <li>The app only records wins/losses inside Enzily. We’re not responsible for real-world match outcomes outside the app.</li>
+        <li>One account per person. We may suspend or remove fake, duplicate, or abusive accounts.</li>
+        <li>We may request name or phone to verify identity and prevent fraud.</li>
+        <li>Cheating or exploiting pearls/themes/rewards is prohibited and may result in suspension.</li>
+      </ul>
+
+      <h2>Privacy (summary)</h2>
+      <p>We collect only what’s needed for registration and features (name, email, and location when required). We don’t sell your data. See the full <a href="/privacy.html">Privacy Policy</a>.</p>
+
+      <h2>FAQ</h2>
+      <ul>
+        <li><strong>Delete my account?</strong> In-app: Profile → Settings → Delete account. Or email <a href="mailto:support@enzily.app?subject=Account%20Deletion%20Request">support@enzily.app</a>.</li>
+        <li><strong>What if we detect cheating?</strong> We may suspend/delete the account and void related rewards.</li>
+        <li><strong>Support response time?</strong> Typically within 1 business day.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p class="pill">Email: <a href="mailto:support@enzily.app">support@enzily.app</a></p>
+    </div>
+  </main>
+  <script>
+    function setLang(lang) {
+      const ar = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.getElementById('ar-section').style.display = ar ? 'block' : 'none';
+      document.getElementById('en-section').style.display = ar ? 'none' : 'block';
+      document.getElementById('btn-ar').classList.toggle('active', ar);
+      document.getElementById('btn-en').classList.toggle('active', !ar);
+      localStorage.setItem('enzily_terms_lang', lang);
+    }
+    document.getElementById('btn-ar').onclick = () => setLang('ar');
+    document.getElementById('btn-en').onclick = () => setLang('en');
+    setLang(localStorage.getItem('enzily_terms_lang') === 'en' ? 'en' : 'ar');
+  </script>
+</body>
+</html>
